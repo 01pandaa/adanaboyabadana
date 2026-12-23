@@ -1,0 +1,11 @@
+{
+  "name": "adanaboyabadana",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "boyabadana.com — Adana boya badana, alçı, sıva ve tadilat yerel SEO sitesi (bağımlılıksız statik üretici)",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs && npx --yes serve -l 4173 ."
+  }
+}
