@@ -42,7 +42,7 @@ for (const p of pages) {
   if (!p.noindex && p.desc.length > 165) console.warn(`! ${p.path}: açıklama ${p.desc.length} karakter`);
   if (!p.noindex && p.title.length > 65) console.warn(`! ${p.path}: başlık ${p.title.length} karakter`);
   for (const m of html.matchAll(/href="(\/[^"#]*)(#[^"]*)?"/g)) {
-    const href = m[1];
+    const href = m[1].split("?")[0];
     if (/\.(css|js|svg|png|xml|webmanifest|ico)$/.test(href)) continue;
     if (!paths.has(href)) throw new Error(`${p.path}: kırık iç link → ${href}`);
   }
