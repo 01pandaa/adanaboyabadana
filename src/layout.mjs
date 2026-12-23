@@ -1,4 +1,5 @@
 import { SITE, SERVICES, DISTRICTS, JOB_TYPES, FLAT_TYPES, WA_DEFAULT } from './site.mjs';
+import { img, jumpNav } from './photos.mjs';
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const abs = (p) => SITE.url + (p === '/' ? '/' : p);
@@ -139,19 +140,24 @@ export const relatedLinks = (currentPath) => `
   </div>
 </section>`;
 
-export const pageHero = ({ h1, lead, waText, crumbs }) => `
-<section class="page-hero">
-  <div class="wrap">
+// design: tam (tam genişlik foto) | tam-ters | bolme (çerçeveli foto) | kemer | kenar (kenara yaslı) | kenar-ters | kart (foto üstüne kart) | kart-sag
+export const pageHero = ({ h1, lead, waText, crumbs, photo, design = 'tam', eyebrow = '', jump = [] }) => `
+<section class="ph ph-${design}">
+  <div class="ph-foto">${img(photo, { eager: true, sizes: /^(tam|kart)/.test(design) ? '100vw' : '(max-width:900px) 100vw, 560px' })}</div>
+  <div class="wrap ph-ic"><div class="ph-metin">
     <nav class="crumbs" aria-label="Sayfa yolu"><ol>${crumbs.map((c, i) => i === crumbs.length - 1 ? `<li aria-current="page">${c.name}</li>` : `<li><a href="${c.path}">${c.name}</a></li>`).join('')}</ol></nav>
+    ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ''}
     <h1>${h1}</h1>
     <p class="lead">${lead}</p>
     ${ctaButtons(waText)}
-  </div>
-</section>`;
+  </div></div>
+</section>
+${jump.length ? jumpNav(jump) : ''}`;
 
 /* ---------- Sayfa iskeleti ---------- */
-export function layout({ path, title, desc, body, crumbs, faq, schemas = [], noindex = false }) {
+export function layout({ path, title, desc, body, crumbs, faq, schemas = [], noindex = false, theme = '', ogPhoto = '' }) {
   const canonical = abs(path);
+  const og = ogPhoto ? `${SITE.liveUrl}/assets/img/og/${ogPhoto}.jpg` : `${SITE.url}/assets/img/og.png`;
   const all = [businessSchema(), ...schemas];
   if (crumbs && crumbs.length > 1) all.push(breadcrumbSchema(crumbs));
   if (faq && faq.length) all.push(faqSchema(faq));
@@ -176,17 +182,17 @@ ${noindex ? '<meta name="robots" content="noindex, follow">' : `<link rel="canon
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${SITE.url}/assets/img/og.png">
+<meta property="og:image" content="${og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
-<meta name="twitter:image" content="${SITE.url}/assets/img/og.png">
+<meta name="twitter:image" content="${og}">
 ${SITE.gscVerification ? `<meta name="google-site-verification" content="${esc(SITE.gscVerification)}">\n` : ''}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=2">
 ${all.map(jsonld).join('\n')}
 ${SITE.ga4 ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.ga4}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${SITE.ga4}');</script>` : ''}
@@ -210,7 +216,7 @@ ${SITE.ga4 ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${S
     <a class="btn btn-call header-call" href="tel:${SITE.phoneE164}">${ICON.phone}<span>${SITE.phoneDisplay}</span></a>
   </div>
 </header>
-<main id="icerik">
+<main id="icerik"${theme ? ` class="t-${theme}"` : ''}>
 ${body}
 </main>
 <footer class="site-footer">
@@ -229,7 +235,7 @@ ${body}
     </ul></nav>
   </div>
   <div class="wrap footer-bottom">
-    <p>© <span data-year>2026</span> ${SITE.name} · Sorumlu: ${SITE.owner} · Sitedeki fiyatlar tahminidir, keşif sonrası yazılı teklifle netleşir.</p>
+    <p>© <span data-year>2026</span> ${SITE.name} · Sorumlu: ${SITE.owner} · Sitedeki fiyatlar tahminidir, keşif sonrası yazılı teklifle netleşir. Fotoğraflar temsilidir.</p>
     <p class="signature">Tasarım &amp; SEO: <a href="${SITE.orgUrl}" target="_blank" rel="noopener">Mikail Ağaç — Web Portal Faaliyetleri (webportalfaaliyetleri.com)</a></p>
   </div>
 </footer>

@@ -1,6 +1,15 @@
 import { DISTRICTS } from './site.mjs';
 import { faqBlock, quoteForm, relatedLinks, pageHero, serviceSchema } from './layout.mjs';
 import { priceTable } from './pages-main.mjs';
+import { photoSections } from './photos.mjs';
+
+// Her ilçenin kendi tasarımı: giriş düzeni, renk teması ve metin içi fotoğraf
+const DESIGN = {
+  seyhan: { photo: 'seyhan-eski-daire', design: 'kemer', eyebrow: 'Eski merkez · Yüksek tavanlar', photos: { "Seyhan'da Binalar Ne İster?": ['kartonpiyer', 'Eski dairelerde açılan kartonpiyer ek yerleri yenilenir.'], "Seyhan'da Fiyatı Etkileyen Yerel Etkenler": ['tavan-badana', 'Yüksek tavan, boyanacak yüzeyi artırır.'] } },
+  cukurova: { photo: 'cukurova-boya', design: 'tam-ters', eyebrow: 'Site ve rezidans daireleri', photos: { "Çukurova'da Daireler Ne İster?": ['saten-alci', 'Yan ışık alan salonlarda saten alçı pürüzsüz zemin verir.'], 'Sitelerde Çalışma Düzeni': ['renk-secimi', 'Renkler işe başlamadan önce duvarda denenir.'] } },
+  yuregir: { photo: 'yuregir-mustakil', design: 'kenar-ters', eyebrow: 'Müstakil evler · Aile apartmanları', photos: { "Yüreğir'de Evler Ne İster?": ['rutubet-kazima', 'Rutubetli duvarda kabaran katman önce kazınır.'], 'Müstakil Evlerde Dış Cephe ve Badana': ['kara-siva', 'Dökülen sıva yenilenmeden boyaya geçilmez.'] } },
+  saricam: { photo: 'saricam-villa', design: 'kart-sag', eyebrow: 'Yeni siteler · Dubleks villalar', photos: { "Sarıçam'da Konutlar Ne İster?": ['catlak-file-bant', 'Oturma çatlakları file bantla onarılır.'], 'Villa ve Müstakil Evlerde Dış Cephe': ['dis-cephe-boya', 'Dış cephe iskele kurularak boyanır.'] } },
+};
 
 // Her ilçenin içeriği ayrı yazılmıştır; yeni ilçe eklemek için buraya bir kayıt
 // ve site.mjs içindeki DISTRICTS listesine bir satır eklemek yeterlidir.
@@ -154,27 +163,26 @@ const CONTENT = {
 
 export function districtPage(d) {
   const c = CONTENT[d.slug];
+  const g = DESIGN[d.slug];
   const crumbs = [{ name: 'Ana Sayfa', path: '/' }, { name: `${d.name} Boya Badana`, path: d.path }];
   const loc = { yuregir: "Yüreğir'de" }[d.slug] || `${d.name}'da`;
   const others = DISTRICTS.filter((x) => x.slug !== d.slug);
   const body = `
-${pageHero({ h1: c.h1, lead: c.lead, waText: `Merhaba, ${d.name} için boya badana fiyatı almak istiyorum.`, crumbs })}
-<section class="section">
-  <div class="wrap prose">
-    ${c.sections}
-    <h2>${d.name} İçin Tahmini Fiyatlar</h2>
+${pageHero({ h1: c.h1, lead: c.lead, waText: `Merhaba, ${d.name} için boya badana fiyatı almak istiyorum.`, crumbs, photo: g.photo, design: g.design, eyebrow: g.eyebrow, jump: [['mahalleler', 'Mahalleler'], ['fiyat', 'Tahmini fiyatlar'], ['kesif', 'Keşif'], ['sss', 'Sorular'], ['teklif', 'Fiyat al']] })}
+${photoSections(`
+    ${c.sections.replace(/<h2>([^<]*Mahallelerinde)/, '<h2 id="mahalleler">$1')}
+    <h2 id="fiyat">${d.name} İçin Tahmini Fiyatlar</h2>
     <p>${loc} ${d.slug === 'yuregir' ? 'de' : 'da'} aynı şeffaf fiyat mantığıyla çalışıyoruz: önce tahmini aralık, keşiften sonra kalem kalem yazılı teklif. Daireniz için <a href="/fiyatlar#hesaplayici">fiyat hesaplayıcıyı</a> kullanabilirsiniz.</p>
     ${priceTable(`${d.name} boya badana tahmini fiyatları`)}
-    <h2>${loc} Keşif Nasıl İlerler?</h2>
+    <h2 id="kesif">${loc} Keşif Nasıl İlerler?</h2>
     <p>WhatsApp'tan konum ve birkaç fotoğraf göndermeniz yeterli. Size uyan saatte gelir, ölçü alır ve duvarları kontrol ederiz; teklif aynı gün ya da ertesi gün yazılı olarak iletilir. Süreçle ilgili ayrıntılar için <a href="/#surec">Keşif → Teklif → Uygulama</a> adımlarına, merak ettikleriniz için <a href="/sss">sık sorulan sorulara</a> bakabilirsiniz. Komşu ilçelerde de çalışıyoruz: ${others.map((o) => `<a href="${o.path}">${o.name}</a>`).join(', ')}.</p>
-  </div>
-</section>
+`, { layout: 'yan', photos: g.photos })}
 ${faqBlock(c.faq, `${d.name} Boya Badana Hakkında Sorular`)}
 ${quoteForm({ district: d.name, title: `${d.name} Ücretsiz Keşif / Fiyat Al` })}
 ${relatedLinks(d.path)}`;
   return {
     path: d.path, file: d.path.slice(1) + '.html',
-    title: c.title, desc: c.desc, body, crumbs, faq: c.faq,
+    title: c.title, desc: c.desc, theme: d.slug, ogPhoto: g.photo, body, crumbs, faq: c.faq,
     schemas: [serviceSchema({ name: `${d.name} Boya Badana, Alçı ve Tadilat`, description: c.desc, path: d.path, area: d.name })],
   };
 }

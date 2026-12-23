@@ -2,6 +2,7 @@
 // Değişiklikten sonra:  node build.mjs
 export const SITE = {
   url: 'https://www.boyabadana.com',
+  liveUrl: 'https://www.adanaboyabadana.com', // yayındaki adres; paylaşım görselleri buradan yüklenir
   name: 'Adana Boya Badana',
   owner: 'Mikail Ağaç',
   org: 'Web Portal Faaliyetleri',

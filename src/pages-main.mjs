@@ -1,5 +1,6 @@
 import { SITE, SERVICES, DISTRICTS, FLAT_TYPES, UNIT_PRICES, CALC } from './site.mjs';
 import { ctaButtons, faqBlock, quoteForm, relatedLinks, pageHero, serviceSchema, tl, waLink } from './layout.mjs';
+import { photoSections, figure, img } from './photos.mjs';
 
 const range = ([a, b]) => `${tl(a)} – ${tl(b)} TL`;
 
@@ -86,16 +87,19 @@ export function homePage() {
     <p class="section-lead">Boyadan önce duvarı hazırlayan alçı ve sıva işlerini, boyadan sonra kalan küçük onarımları aynı ekip yapar; ayrı ayrı usta aramazsınız.</p>
     <div class="cards-3">
       <article class="card service">
+        <div class="service-foto">${img('ic-cephe-boya')}</div>
         <h3><a href="/hizmetler/boya-badana">Boya &amp; Badana İşleri</a></h3>
         <p>Silinebilir iç cephe boyası, tavan badanası, dış cephe boyası ve rutubetli duvarlar için kazıma, izolasyon astarı ve küf önleyici uygulama.</p>
         <a class="more" href="/hizmetler/boya-badana">Boya badana detayları</a>
       </article>
       <article class="card service">
+        <div class="service-foto">${img('saten-alci')}</div>
         <h3><a href="/hizmetler/alci-siva">Alçı &amp; Sıva İşleri</a></h3>
         <p>Saten alçı, kara sıva tamiri, çatlak onarımı, kartonpiyer ve derz dolgusu. Boyanın düzgün durması için önce yüzeyi düzeltiriz.</p>
         <a class="more" href="/hizmetler/alci-siva">Alçı sıva detayları</a>
       </article>
       <article class="card service">
+        <div class="service-foto">${img('tadilat')}</div>
         <h3><a href="/hizmetler/tadilat">Tadilat &amp; Küçük Onarım</a></h3>
         <p>Boya öncesi ve sonrası kırık-dökük tamiri, süpürgelik, silikon, kapı-pervaz boyası; komple ya da kısmi tadilat planlaması.</p>
         <a class="more" href="/hizmetler/tadilat">Tadilat detayları</a>
@@ -198,10 +202,9 @@ export function boyaBadanaPage() {
     ['Dış cephe boyası yapıyor musunuz?', 'Evet. Müstakil ev, villa, apartman ve işyeri dış cephelerinde çatlak tamiri, astar ve dış cephe boyası uyguluyoruz. İskele ya da platform ihtiyacı binaya göre değiştiği için dış cephe fiyatı yalnızca keşifle verilir.'],
   ];
   const body = `
-${pageHero({ h1: 'Adana Boya Badana İşleri: İç Cephe, Tavan ve Dış Cephe', lead: 'Silinebilir iç cephe boyası, tavan badanası, rutubet hazırlığı ve dış cephe boyası. Adana merkezde ücretsiz keşif, metrekareye göre şeffaf fiyat aralığı.', waText: 'Merhaba, Adana\'da boya badana için fiyat almak istiyorum.', crumbs })}
+${pageHero({ h1: 'Adana Boya Badana İşleri: İç Cephe, Tavan ve Dış Cephe', lead: 'Silinebilir iç cephe boyası, tavan badanası, rutubet hazırlığı ve dış cephe boyası. Adana merkezde ücretsiz keşif, metrekareye göre şeffaf fiyat aralığı.', waText: 'Merhaba, Adana\'da boya badana için fiyat almak istiyorum.', crumbs, photo: 'ic-cephe-boya', design: 'tam', eyebrow: 'İç cephe · Tavan · Dış cephe', jump: [['boyadan-once-yuzey-hazirligi', 'Yüzey hazırlığı'], ['silinebilir-ic-cephe-boyasi', 'İç cephe'], ['tavan-badanasi', 'Tavan'], ['nem-ve-rutubet-hazirligi', 'Rutubet'], ['dis-cephe-boyasi', 'Dış cephe'], ['fiyat-nasil-hesaplanir', 'Fiyat'], ['sss', 'Sorular']] })}
 
-<section class="section">
-  <div class="wrap prose">
+${photoSections(`
     <h2>Boyadan Önce: Yüzey Hazırlığı</h2>
     <p>Boyanın ömrünü boya markası değil, altındaki hazırlık belirler. Keşifte duvarlara elle ve yan ışıkla bakar, hangi hazırlığın gerektiğini teklifte tek tek yazarız:</p>
     <ul>
@@ -236,8 +239,13 @@ ${pageHero({ h1: 'Adana Boya Badana İşleri: İç Cephe, Tavan ve Dış Cephe',
     <p>Boya fiyatı zemin metrekaresine değil, boyanacak duvar ve tavan yüzeyine göre hesaplanır. Kabaca, bir dairenin duvar yüzeyi zemin alanının 2,5–3 katıdır. Daire tipine göre tahmini aralıklar:</p>
     ${priceTable('Boya badana tahmini fiyatları')}
     <p>Kendi daireniz için <a href="/fiyatlar#hesaplayici">hesaplayıcıyı</a> deneyin ya da <a href="/#teklif">ücretsiz keşif</a> isteyin.</p>
-  </div>
-</section>
+`, { layout: 'zigzag', photos: {
+  'Boyadan Önce: Yüzey Hazırlığı': ['macun-yuzey', 'Çivi delikleri ve kırıklar boyadan önce macunlanır.'],
+  'Silinebilir İç Cephe Boyası': ['renk-secimi', 'Seçilen renkler önce duvarda küçük alanlarda denenir.'],
+  'Tavan Badanası': ['tavan-badana', 'Tavan, eşyalar örtüldükten sonra mat boyayla yenilenir.'],
+  'Nem ve Rutubet Hazırlığı': ['rutubet-kazima', 'Kabaran katman sağlam zemine kadar kazınır.'],
+  'Dış Cephe Boyası': ['dis-cephe-boya', 'Dış cephede çatlak tamiri, astar ve iki kat boya.'],
+} })}
 ${faqBlock(faq, 'Boya Badana Hakkında Sorular')}
 ${quoteForm({ job: 'Boya' })}
 ${relatedLinks(s.path)}`;
@@ -245,6 +253,7 @@ ${relatedLinks(s.path)}`;
     path: s.path, file: 'hizmetler/boya-badana.html',
     title: 'Adana Boya Badana İşleri | İç Cephe, Tavan, Dış Cephe Boyası',
     desc: 'Adana\'da silinebilir iç cephe boyası, tavan badanası, rutubet hazırlığı ve dış cephe boyası. Uygun fiyat aralıkları, ücretsiz keşif: 0545 194 40 26.',
+    theme: 'boya', ogPhoto: 'ic-cephe-boya',
     body, crumbs, faq,
     schemas: [serviceSchema({ name: 'Boya ve Badana İşleri', description: 'Adana\'da iç cephe boyası, tavan badanası, rutubet hazırlığı ve dış cephe boyası.', path: s.path })],
   };
@@ -261,10 +270,9 @@ export function alciSivaPage() {
     ['Alçı işi evde çok toz yapar mı?', 'Zımpara aşaması toz çıkarır. Eşyalar ve zemin naylonla kapatılır, kapı araları bantlanır ve iş sonunda kaba temizlik yapılır. Eşyalı evlerde oda oda ilerleyerek yaşam alanını açık tutmaya çalışırız.'],
   ];
   const body = `
-${pageHero({ h1: 'Adana Alçı ve Sıva İşleri: Saten Alçı, Çatlak ve Yüzey Düzeltme', lead: 'Saten alçı, kara sıva tamiri, çatlak onarımı, kartonpiyer ve derz dolgusu. Boyanın pürüzsüz durması için önce duvarı düzeltiyoruz.', waText: 'Merhaba, Adana\'da alçı / sıva işi için fiyat almak istiyorum.', crumbs })}
+${pageHero({ h1: 'Adana Alçı ve Sıva İşleri: Saten Alçı, Çatlak ve Yüzey Düzeltme', lead: 'Saten alçı, kara sıva tamiri, çatlak onarımı, kartonpiyer ve derz dolgusu. Boyanın pürüzsüz durması için önce duvarı düzeltiyoruz.', waText: 'Merhaba, Adana\'da alçı / sıva işi için fiyat almak istiyorum.', crumbs, photo: 'saten-alci', design: 'bolme', eyebrow: 'Saten alçı · Kara sıva · Kartonpiyer', jump: [['saten-alci-uygulamasi', 'Saten alçı'], ['kara-siva-tamiri', 'Kara sıva'], ['catlak-onarimi', 'Çatlak onarımı'], ['kartonpiyer-ve-derz-isleri', 'Kartonpiyer'], ['alci-ve-siva-fiyatlari', 'Fiyat'], ['sss', 'Sorular']] })}
 
-<section class="section">
-  <div class="wrap prose">
+${photoSections(`
     <h2>Saten Alçı Uygulaması</h2>
     <p>Saten alçı, duvar ve tavandaki küçük dalgaları, tamir izlerini ve gözenekleri kapatarak boyaya pürüzsüz bir zemin hazırlar. Uygulama iki kat çekilir, kuruduktan sonra zımparalanır ve tozu alınır. Üzerine astar atılmadan boyaya geçilmez; alçı boyayı emer ve renk dalgalı görünür.</p>
     <p>Saten alçıya en çok şu durumlarda ihtiyaç olur: yeni teslim alınan ve müteahhit boyası zayıf kalan dairelerde, eski binalarda üst üste yapılmış tamirlerin iz bıraktığı duvarlarda ve spot ya da LED aydınlatmanın yan ışıkla her kusuru ortaya çıkardığı salonlarda.</p>
@@ -285,8 +293,11 @@ ${pageHero({ h1: 'Adana Alçı ve Sıva İşleri: Saten Alçı, Çatlak ve Yüze
     <p>Saten alçı metrekare üzerinden, lokal sıva ve çatlak tamirleri ise işin büyüklüğüne göre fiyatlandırılır. Tahmini birim fiyatlar için <a href="/fiyatlar#birim">fiyatlar sayfasına</a> bakabilirsiniz. Alçı ve boyayı birlikte yaptırmak, ayrı ekiplerle çalışmaya göre hem süreyi hem toplam maliyeti düşürür.</p>
     ${priceTable('Saten alçı + boya tahmini fiyatları')}
     <p>Alçıdan sonra yapılacak <a href="/hizmetler/boya-badana">boya badana</a> ve gerekiyorsa <a href="/hizmetler/tadilat">küçük tadilat işleri</a> aynı teklifte planlanır. Duvarlarınızın neye ihtiyacı olduğunu öğrenmek için <a href="/#teklif">ücretsiz keşif</a> isteyin.</p>
-  </div>
-</section>
+`, { layout: 'cards', photos: {
+  'Kara Sıva Tamiri': ['kara-siva', 'Yenilenen sıva mastarla düzeltilir.'],
+  'Çatlak Onarımı': ['catlak-file-bant', 'Çatlağın üzeri file bant ve alçıyla güçlendirilir.'],
+  'Kartonpiyer ve Derz İşleri': ['kartonpiyer', 'Kartonpiyer tavan birleşimindeki eğriliği gizler.'],
+} })}
 ${faqBlock(faq, 'Alçı ve Sıva Hakkında Sorular')}
 ${quoteForm({ job: 'Alçı' })}
 ${relatedLinks(s.path)}`;
@@ -294,6 +305,7 @@ ${relatedLinks(s.path)}`;
     path: s.path, file: 'hizmetler/alci-siva.html',
     title: 'Adana Alçı ve Sıva İşleri | Saten Alçı, Çatlak, Kartonpiyer',
     desc: 'Adana\'da saten alçı, kara sıva tamiri, çatlak onarımı, kartonpiyer ve derz işleri. Boya öncesi pürüzsüz yüzey, uygun fiyat, ücretsiz keşif.',
+    theme: 'alci', ogPhoto: 'saten-alci',
     body, crumbs, faq,
     schemas: [serviceSchema({ name: 'Alçı ve Sıva İşleri', description: 'Adana\'da saten alçı, kara sıva tamiri, çatlak onarımı, kartonpiyer ve derz dolgusu.', path: s.path })],
   };
@@ -309,10 +321,9 @@ export function tadilatPage() {
     ['Evden çıkarken ev sahibine teslim için hangi işler yapılmalı?', 'Genellikle çivi ve dübel deliklerinin kapatılması, lekeli duvarların boyanması, sökülen aksesuarların izlerinin onarılması yeterlidir. Kira sözleşmenizdeki şartlara göre yalnızca gereken yerleri yaparak maliyeti düşürebiliriz.'],
   ];
   const body = `
-${pageHero({ h1: 'Adana Tadilat ve Küçük Onarım İşleri', lead: 'Boya öncesi ve sonrası onarımlar, kısmi ya da komple tadilat planlaması. Tek ekip, tek teklif, belirli bir takvim.', waText: 'Merhaba, Adana\'da tadilat / onarım işi için fiyat almak istiyorum.', crumbs })}
+${pageHero({ h1: 'Adana Tadilat ve Küçük Onarım İşleri', lead: 'Boya öncesi ve sonrası onarımlar, kısmi ya da komple tadilat planlaması. Tek ekip, tek teklif, belirli bir takvim.', waText: 'Merhaba, Adana\'da tadilat / onarım işi için fiyat almak istiyorum.', crumbs, photo: 'tadilat', design: 'kart', eyebrow: 'Tek ekip · Tek teklif', jump: [['boya-oncesi-onarimlar', 'Boya öncesi'], ['boya-sonrasi-tamamlayici-isler', 'Boya sonrası'], ['kismi-tadilat', 'Kısmi tadilat'], ['komple-tadilat-planlamasi', 'Komple tadilat'], ['tadilat-fiyati-nasil-belirlenir', 'Fiyat'], ['sss', 'Sorular']] })}
 
-<section class="section">
-  <div class="wrap prose">
+${photoSections(`
     <h2>Boya Öncesi Onarımlar</h2>
     <p>Boyaya başlamadan önce bitmesi gereken işler vardır; sonradan yapılırsa yeni boyanın üzerinde iz kalır.</p>
     <ul>
@@ -345,8 +356,11 @@ ${pageHero({ h1: 'Adana Tadilat ve Küçük Onarım İşleri', lead: 'Boya önce
     <h2>Tadilat Fiyatı Nasıl Belirlenir?</h2>
     <p>Tadilat işleri birbirine benzemediği için tek bir metrekare fiyatı vermek yanıltıcı olur. Keşifte yapılacak işler listelenir ve her kalem ayrı fiyatlandırılır; böylece bütçenize göre hangi işi şimdi, hangisini sonra yaptıracağınıza siz karar verirsiniz. Boya ve alçı kalemleri için tahmini rakamları <a href="/fiyatlar">fiyatlar sayfasında</a> bulabilirsiniz.</p>
     <p>İşin kapsamını birlikte çıkarmak için <a href="/#teklif">ücretsiz keşif</a> isteyin; <a href="/hizmetler/boya-badana">boya badana</a> ile birlikte planlanan onarımlar toplam maliyeti düşürür.</p>
-  </div>
-</section>
+`, { layout: 'bant', photos: {
+  'Boya Öncesi Onarımlar': ['macun-yuzey', 'Dübel delikleri ve kırıklar boyadan önce kapatılır.'],
+  'Boya Sonrası Tamamlayıcı İşler': ['kapi-pervaz-boya', 'Kapı, kasa ve pervazlar aynı ziyarette boyanır.'],
+  'Komple Tadilat Planlaması': ['kara-siva', 'Kırım ve sıva, boyadan önce tamamlanır.'],
+} })}
 ${faqBlock(faq, 'Tadilat Hakkında Sorular')}
 ${quoteForm({ job: 'Tadilat' })}
 ${relatedLinks(s.path)}`;
@@ -354,6 +368,7 @@ ${relatedLinks(s.path)}`;
     path: s.path, file: 'hizmetler/tadilat.html',
     title: 'Adana Tadilat ve Küçük Onarım İşleri | Boya Öncesi ve Sonrası',
     desc: 'Adana\'da boya öncesi ve sonrası tadilat, küçük onarım, kısmi ve komple tadilat planlaması. Kalem kalem yazılı teklif, ücretsiz keşif.',
+    theme: 'tadilat', ogPhoto: 'tadilat',
     body, crumbs, faq,
     schemas: [serviceSchema({ name: 'Tadilat ve Onarım İşleri', description: 'Adana\'da boya öncesi ve sonrası onarım, kısmi ve komple tadilat işleri.', path: s.path })],
   };
@@ -370,7 +385,7 @@ export function fiyatlarPage() {
     ['Ödeme nasıl yapılıyor?', 'Ödeme planı teklifte yazılır. Genel uygulama, malzeme alımı için bir ön ödeme ve iş tesliminde kalan tutarın ödenmesi şeklindedir. İş bitmeden tamamının istenmesi söz konusu değildir.'],
   ];
   const body = `
-${pageHero({ h1: 'Adana Boya Badana Fiyatları ve Fiyat Hesaplayıcı', lead: `Daire tipine ve metrekareye göre tahmini aralıklar. Rakamlar ${SITE.priceUpdated} itibarıyla bilgilendirme amaçlıdır; kesin fiyat ücretsiz keşiften sonra yazılı verilir.`, waText: 'Merhaba, boya badana fiyatı almak istiyorum.', crumbs })}
+${pageHero({ h1: 'Adana Boya Badana Fiyatları ve Fiyat Hesaplayıcı', lead: `Daire tipine ve metrekareye göre tahmini aralıklar. Rakamlar ${SITE.priceUpdated} itibarıyla bilgilendirme amaçlıdır; kesin fiyat ücretsiz keşiften sonra yazılı verilir.`, waText: 'Merhaba, boya badana fiyatı almak istiyorum.', crumbs, photo: 'kesif-olcum', design: 'kenar', eyebrow: 'Ölçüye göre teklif', jump: [['hesaplayici', 'Hesaplayıcı'], ['birim', 'Birim fiyatlar'], ['ipuclari', 'Maliyet düşüren ipuçları'], ['sss', 'Sorular']] })}
 
 <section class="section" id="hesaplayici" aria-labelledby="hesap-baslik">
   <div class="wrap calc-grid">
@@ -439,7 +454,7 @@ ${pageHero({ h1: 'Adana Boya Badana Fiyatları ve Fiyat Hesaplayıcı', lead: `D
       <li><strong>Detaylar:</strong> kartonpiyer, kapı-pervaz, radyatör ve dolap içleri</li>
     </ul>
 
-    <h2>Maliyeti Düşüren 8 İpucu</h2>
+    <h2 id="ipuclari">Maliyeti Düşüren 8 İpucu</h2>
     <ol>
       <li><strong>Evi boşken boyatın.</strong> Taşınmadan önce ya da kiracı çıkışında yapılan boya hem ucuz hem hızlıdır.</li>
       <li><strong>Eşyalıysa odaları hazırlayın.</strong> Küçük eşyaları ve tabloları kendiniz toplarsanız işçilik süresi kısalır.</li>
@@ -460,6 +475,7 @@ ${relatedLinks(path)}`;
     path, file: 'fiyatlar.html',
     title: 'Adana Boya Badana Fiyatları 2026 | 1+1, 2+1, 3+1, 4+1 Hesaplayıcı',
     desc: 'Adana boya badana ve saten alçı fiyatları: 1+1, 2+1, 3+1, 4+1 daireler için tahmini aralıklar, metrekare birim fiyatları ve maliyet düşüren ipuçları.',
+    theme: 'fiyat', ogPhoto: 'kesif-olcum',
     body, crumbs, faq,
   };
 }
@@ -496,12 +512,18 @@ export function sssPage() {
       ['Adana merkez dışına da geliyor musunuz?', 'Önceliğimiz dört merkez ilçedir. Diğer ilçelerdeki işler için önce fotoğrafla ön değerlendirme yapıyor, işin büyüklüğüne göre keşif planlıyoruz.'],
     ]],
   ];
+  const SSS_FOTO = [
+    ['ic-cephe-boya', 'İki kat arasında kuruma süresi beklenir.'],
+    ['tavan-badana', 'Eşyalar boya boyunca naylonla örtülü kalır.'],
+    ['catlak-file-bant', 'Çatlaklar file bantla onarılır.'],
+    ['kesif-olcum', 'Keşifte duvarlar yerinde ölçülür.'],
+  ];
   const all = groups.flatMap(([, qs]) => qs);
   const body = `
-${pageHero({ h1: 'Boya Badana, Alçı ve Tadilat: Sık Sorulan Sorular', lead: 'Boya kuruma süresi, eşyalı evde boya, alçı çatlakları, rutubet ve Adana\'nın sıcağı ile neminin etkisi hakkında en çok sorulanlar.', waText: 'Merhaba, boya badana hakkında bir sorum var.', crumbs })}
+${pageHero({ h1: 'Boya Badana, Alçı ve Tadilat: Sık Sorulan Sorular', lead: 'Boya kuruma süresi, eşyalı evde boya, alçı çatlakları, rutubet ve Adana\'nın sıcağı ile neminin etkisi hakkında en çok sorulanlar.', waText: 'Merhaba, boya badana hakkında bir sorum var.', crumbs, photo: 'renk-secimi', design: 'kenar-ters', eyebrow: 'Merak edilenler', jump: [['grup-1', 'Boya ve kuruma'], ['grup-2', 'Eşyalı ev'], ['grup-3', 'Alçı ve rutubet'], ['grup-4', 'Fiyat ve keşif']] })}
 <section class="section">
   <div class="wrap narrow">
-    ${groups.map(([g, qs]) => `<h2>${g}</h2>
+    ${groups.map(([g, qs], i) => `<div class="sss-grup"><h2 id="grup-${i + 1}">${g}</h2>${figure(...SSS_FOTO[i])}</div>
     <div class="faq">
       ${qs.map(([q, a]) => `<details><summary><h3>${q}</h3></summary><p>${a}</p></details>`).join('\n      ')}
     </div>`).join('\n    ')}
@@ -514,6 +536,7 @@ ${relatedLinks(path)}`;
     path, file: 'sss.html',
     title: 'Sık Sorulan Sorular | Adana Boya Badana, Alçı, Tadilat',
     desc: 'Boya kaç saatte kurur, eşyalı evde boya nasıl yapılır, alçı çatlakları neden olur, Adana\'nın sıcağı ve nemi boyayı nasıl etkiler? Tüm cevaplar burada.',
+    theme: 'sss', ogPhoto: 'renk-secimi',
     body, crumbs, faq: all,
   };
 }
