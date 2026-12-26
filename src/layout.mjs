@@ -132,6 +132,7 @@ export const relatedLinks = (currentPath) => `
         ${DISTRICTS.filter((d) => d.path !== currentPath).map((d) => `<li><a href="${d.path}">${d.name} boya badana</a></li>`).join('')}
       </ul></div>
       <div><h3>Bilgi</h3><ul>
+        ${currentPath === '/blog/rutubetli-duvar-nasil-boyanir' ? '' : '<li><a href="/blog/rutubetli-duvar-nasil-boyanir">Rutubetli duvar nasıl boyanır?</a></li>'}
         <li><a href="/sss">Sık sorulan sorular</a></li>
         <li><a href="/#surec">Keşif → Teklif → Uygulama süreci</a></li>
         <li><a href="/#teklif">Ücretsiz keşif formu</a></li>
@@ -155,7 +156,7 @@ export const pageHero = ({ h1, lead, waText, crumbs, photo, design = 'tam', eyeb
 ${jump.length ? jumpNav(jump) : ''}`;
 
 /* ---------- Sayfa iskeleti ---------- */
-export function layout({ path, title, desc, body, crumbs, faq, schemas = [], noindex = false, theme = '', ogPhoto = '' }) {
+export function layout({ path, title, desc, body, crumbs, faq, schemas = [], noindex = false, theme = '', ogPhoto = '', ogType = 'website' }) {
   const canonical = abs(path);
   const og = ogPhoto ? `${SITE.liveUrl}/assets/img/og/${ogPhoto}.jpg` : `${SITE.url}/assets/img/og.png`;
   const all = [businessSchema(), ...schemas];
@@ -176,7 +177,7 @@ ${noindex ? '<meta name="robots" content="noindex, follow">' : `<link rel="canon
 <meta name="geo.placename" content="Adana">
 <meta name="geo.position" content="${SITE.geo.lat};${SITE.geo.lng}">
 <meta name="ICBM" content="${SITE.geo.lat}, ${SITE.geo.lng}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${ogType}">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:site_name" content="${esc(SITE.name)}">
 <meta property="og:title" content="${esc(title)}">
@@ -192,7 +193,7 @@ ${noindex ? '<meta name="robots" content="noindex, follow">' : `<link rel="canon
 ${SITE.gscVerification ? `<meta name="google-site-verification" content="${esc(SITE.gscVerification)}">\n` : ''}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/style.css?v=2">
+<link rel="stylesheet" href="/assets/css/style.css?v=3">
 ${all.map(jsonld).join('\n')}
 ${SITE.ga4 ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.ga4}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${SITE.ga4}');</script>` : ''}
@@ -211,6 +212,7 @@ ${SITE.ga4 ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${S
       <a href="/hizmetler/tadilat"${cur('/hizmetler/tadilat')}>Tadilat</a>
       <a href="/fiyatlar"${cur('/fiyatlar')}>Fiyatlar</a>
       <a href="/#bolgeler">Bölgeler</a>
+      <a href="/blog"${cur('/blog')}>Blog</a>
       <a href="/sss"${cur('/sss')}>SSS</a>
     </nav>
     <a class="btn btn-call header-call" href="tel:${SITE.phoneE164}">${ICON.phone}<span>${SITE.phoneDisplay}</span></a>
@@ -228,7 +230,7 @@ ${body}
     </div>
     <nav aria-label="Hizmetler"><h2>Hizmetler</h2><ul>
       ${SERVICES.map((s) => `<li><a href="${s.path}">${esc(s.name)}</a></li>`).join('')}
-      <li><a href="/fiyatlar">Fiyatlar</a></li><li><a href="/sss">Sık Sorulan Sorular</a></li>
+      <li><a href="/fiyatlar">Fiyatlar</a></li><li><a href="/blog">Blog</a></li><li><a href="/sss">Sık Sorulan Sorular</a></li>
     </ul></nav>
     <nav aria-label="Hizmet bölgeleri"><h2>Hizmet Bölgeleri</h2><ul>
       ${DISTRICTS.map((d) => `<li><a href="${d.path}">${d.name} Boya Badana</a></li>`).join('')}

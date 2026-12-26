@@ -5,6 +5,8 @@ export const PHOTOS = {
   'macun-yuzey': [1024, 682, 'Usta spatulayla duvardaki çivi deliklerini ve kırıkları macunla dolduruyor'],
   'tavan-badana': [1200, 800, 'Tavan uzatmalı ruloyla mat beyaza boyanıyor, eşyalar naylonla örtülü'],
   'rutubet-kazima': [1024, 682, 'Maskeli usta pencere altındaki rutubetli ve kabarmış boyayı kazıyor'],
+  'rutubet-astar': [1024, 682, 'Usta kazınıp tamir edilmiş duvarın alt kısmına fırçayla izolasyon astarı sürüyor'],
+  'folyo-testi': [1024, 682, 'Duvara bantlanmış alüminyum folyonun köşesi kaldırılarak nem kontrol ediliyor'],
   'dis-cephe-boya': [1024, 682, 'İskelede iki usta apartmanın dış cephesini boyuyor, cephenin yarısı yenilenmiş'],
   'saten-alci': [1024, 682, 'Alçı ustası çelik mala ile duvara saten alçı çekiyor'],
   'kara-siva': [1024, 682, 'Usta tuğla duvara çekilen kara sıvayı mastarla düzeltiyor'],

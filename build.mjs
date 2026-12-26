@@ -8,6 +8,7 @@ import { SITE, DISTRICTS } from './src/site.mjs';
 import { layout, abs } from './src/layout.mjs';
 import { homePage, boyaBadanaPage, alciSivaPage, tadilatPage, fiyatlarPage, sssPage, notFoundPage } from './src/pages-main.mjs';
 import { districtPage } from './src/pages-districts.mjs';
+import { blogPage, postPage, POSTS } from './src/pages-blog.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const write = (file, content) => {
@@ -25,6 +26,8 @@ const pages = [
   { ...fiyatlarPage(), priority: '0.9', changefreq: 'weekly' },
   ...DISTRICTS.map((d) => ({ ...districtPage(d), priority: '0.8', changefreq: 'monthly' })),
   { ...sssPage(), priority: '0.6', changefreq: 'monthly' },
+  { ...blogPage(), priority: '0.6', changefreq: 'weekly' },
+  ...POSTS.map((p) => ({ ...postPage(p), priority: '0.7', changefreq: 'monthly' })),
   notFoundPage(),
 ];
 
@@ -32,7 +35,8 @@ const pages = [
 const paths = new Set(pages.map((p) => p.path));
 const seen = { title: new Set(), desc: new Set() };
 for (const p of pages) {
-  const html = layout(p);
+  // live: yayındaki alan adını asıl adres (canonical) olarak kullanan sayfalar
+  const html = p.live ? layout(p).replaceAll(SITE.url, SITE.liveUrl) : layout(p);
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) throw new Error(`${p.path}: ${h1} adet <h1> var`);
   for (const k of ['title', 'desc']) {
@@ -53,7 +57,7 @@ for (const p of pages) {
 const today = new Date().toISOString().slice(0, 10);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.filter((p) => !p.noindex).map((p) => `  <url><loc>${abs(p.path)}</loc><lastmod>${today}</lastmod><changefreq>${p.changefreq}</changefreq><priority>${p.priority}</priority></url>`).join('\n')}
+${pages.filter((p) => !p.noindex).map((p) => `  <url><loc>${p.live ? SITE.liveUrl + p.path : abs(p.path)}</loc><lastmod>${p.lastmod || today}</lastmod><changefreq>${p.changefreq}</changefreq><priority>${p.priority}</priority></url>`).join('\n')}
 </urlset>
 `);
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);

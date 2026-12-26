@@ -93,7 +93,7 @@ const CONTENT = {
     sections: `
     <h2>Yüreğir'de Evler Ne İster?</h2>
     <p>Yüreğir'in yapı stoğu karışıktır: bir yanda bahçeli müstakil evler ve iki–üç katlı aile apartmanları, diğer yanda kentsel dönüşümle yükselen yeni bloklar. Müstakil ve az katlı yapılarda en sık karşılaştığımız sorun nemdir; zeminden yükselen rutubet duvarın alt kısmında boyayı kabartır, düz damlı evlerde ise tavanda su lekesi bırakır.</p>
-    <p>Bu evlerde yalnızca boya yapmak parayı boşa harcamaktır. Önce kabaran sıva ve boya kazınır, gerekiyorsa <a href="/hizmetler/alci-siva">sıva tamiri</a> yapılır, izolasyon astarı atılır; sonra <a href="/hizmetler/boya-badana">boya ya da badana</a> uygulanır. Bütçesi sınırlı olanlar için en çok kullanılan odaları silinebilir boyayla, tavanları ve az kullanılan alanları ekonomik badanayla çözen karma teklifler hazırlıyoruz.</p>
+    <p>Bu evlerde yalnızca boya yapmak parayı boşa harcamaktır. Önce kabaran sıva ve boya kazınır, gerekiyorsa <a href="/hizmetler/alci-siva">sıva tamiri</a> yapılır, izolasyon astarı atılır; sonra <a href="/hizmetler/boya-badana">boya ya da badana</a> uygulanır. Bütçesi sınırlı olanlar için en çok kullanılan odaları silinebilir boyayla, tavanları ve az kullanılan alanları ekonomik badanayla çözen karma teklifler hazırlıyoruz. Ayrıntılar için <a href="/blog/rutubetli-duvar-nasil-boyanir">rutubetli duvar nasıl boyanır</a> yazımıza bakabilirsiniz.</p>
 
     <h2>Yüreğir Mahallelerinde Sık Yaptığımız İşler</h2>
     <h3>Cumhuriyet, Kışla, Yavuzlar, Sinanpaşa, Akıncılar</h3>
