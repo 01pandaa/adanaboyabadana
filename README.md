@@ -28,12 +28,15 @@ Bağımlılıksız statik site: HTML dosyaları depoda hazır durur, yayın içi
 ├── CNAME, .nojekyll                GitHub Pages
 ├── vercel.json                     Vercel (cleanUrls)
 ├── _headers, _redirects            Cloudflare Pages
+├── BLOG.md                         Blog yazım kuralları ve konu sırası
 ├── build.mjs                       Üretici (node build.mjs)
 └── src/
     ├── site.mjs                    Telefon, fiyatlar, ilçeler, hizmetler — AYARLAR BURADA
     ├── layout.mjs                  Sayfa iskeleti, meta etiketleri, JSON-LD şemaları, ortak bileşenler
     ├── pages-main.mjs              Ana sayfa, hizmetler, fiyatlar, SSS içerikleri
-    └── pages-districts.mjs         İlçe sayfalarının içerikleri
+    ├── pages-districts.mjs         İlçe sayfalarının içerikleri
+    ├── pages-blog.mjs              Blog listesi ve yazı şablonu
+    └── posts/                      Her blog yazısı ayrı dosya (YYYY-AA-GG-slug.mjs)
 ```
 
 ## Değişiklik yapmak

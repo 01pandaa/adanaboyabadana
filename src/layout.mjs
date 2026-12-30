@@ -12,6 +12,9 @@ const ICON = {
   wa: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.16 1.73 2.64 4.19 3.7 1.56.67 2.17.73 2.95.61.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.28z"/></svg>',
 };
 
+// build.mjs en yeni blog yazılarını buraya yazar; "İlgili Sayfalar" bloğunda gösterilir.
+export const blogState = { latest: [] };
+
 /* ---------- Schema ---------- */
 export function businessSchema() {
   const o = {
@@ -132,7 +135,7 @@ export const relatedLinks = (currentPath) => `
         ${DISTRICTS.filter((d) => d.path !== currentPath).map((d) => `<li><a href="${d.path}">${d.name} boya badana</a></li>`).join('')}
       </ul></div>
       <div><h3>Bilgi</h3><ul>
-        ${currentPath === '/blog/rutubetli-duvar-nasil-boyanir' ? '' : '<li><a href="/blog/rutubetli-duvar-nasil-boyanir">Rutubetli duvar nasıl boyanır?</a></li>'}
+        ${blogState.latest.filter((b) => b.path !== currentPath).slice(0, 2).map((b) => `<li><a href="${b.path}">${b.title}</a></li>`).join('')}
         <li><a href="/sss">Sık sorulan sorular</a></li>
         <li><a href="/#surec">Keşif → Teklif → Uygulama süreci</a></li>
         <li><a href="/#teklif">Ücretsiz keşif formu</a></li>

@@ -5,10 +5,11 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, DISTRICTS } from './src/site.mjs';
-import { layout, abs } from './src/layout.mjs';
+import { layout, abs, blogState } from './src/layout.mjs';
 import { homePage, boyaBadanaPage, alciSivaPage, tadilatPage, fiyatlarPage, sssPage, notFoundPage } from './src/pages-main.mjs';
 import { districtPage } from './src/pages-districts.mjs';
-import { blogPage, postPage, POSTS } from './src/pages-blog.mjs';
+import { existsSync } from 'node:fs';
+import { blogPage, postPage, postPath, POSTS } from './src/pages-blog.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const write = (file, content) => {
@@ -17,6 +18,17 @@ const write = (file, content) => {
   writeFileSync(full, content);
   console.log('✓', file);
 };
+
+// Blog denetimleri: slug ve tarih benzersiz/biçimli, kapak fotoğrafının paylaşım görseli var
+const slugs = new Set();
+for (const p of POSTS) {
+  if (!/^[a-z0-9-]+$/.test(p.slug) || slugs.has(p.slug)) throw new Error(`Blog: geçersiz ya da yinelenen slug → ${p.slug}`);
+  slugs.add(p.slug);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date)) throw new Error(`Blog: tarih biçimi hatalı → ${p.slug}`);
+  if (!existsSync(join(ROOT, `assets/img/og/${p.photo}.jpg`))) throw new Error(`Blog: kapak fotoğrafının og görseli yok → ${p.photo}`);
+  for (const k of ['title', 'desc', 'h1', 'lead', 'summary', 'dateText', 'read', 'eyebrow', 'content', 'faq']) if (!p[k]) throw new Error(`Blog: ${p.slug} yazısında "${k}" eksik`);
+}
+blogState.latest = POSTS.slice(0, 3).map((p) => ({ path: postPath(p), title: p.h1 }));
 
 const pages = [
   { ...homePage(), priority: '1.0', changefreq: 'weekly' },
@@ -54,10 +66,9 @@ for (const p of pages) {
 }
 
 // sitemap.xml + robots.txt
-const today = new Date().toISOString().slice(0, 10);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.filter((p) => !p.noindex).map((p) => `  <url><loc>${p.live ? SITE.liveUrl + p.path : abs(p.path)}</loc><lastmod>${p.lastmod || today}</lastmod><changefreq>${p.changefreq}</changefreq><priority>${p.priority}</priority></url>`).join('\n')}
+${pages.filter((p) => !p.noindex).map((p) => `  <url><loc>${p.live ? SITE.liveUrl + p.path : abs(p.path)}</loc><lastmod>${p.lastmod || SITE.contentUpdated}</lastmod><changefreq>${p.changefreq}</changefreq><priority>${p.priority}</priority></url>`).join('\n')}
 </urlset>
 `);
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);

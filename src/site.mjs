@@ -14,6 +14,7 @@ export const SITE = {
   geo: { lat: 36.9914, lng: 35.3308 }, // Adana merkez
   priceRange: '₺₺',
   priceUpdated: 'Aralık 2026',
+  contentUpdated: '2026-12-26', // blog dışındaki sayfaların içeriği en son ne zaman değişti (sitemap lastmod)
   // Doldurulursa <head> içine eklenir:
   gscVerification: '', // Search Console "HTML etiketi" doğrulama kodu (content değeri)
   ga4: '',             // GA4 ölçüm kimliği, örn. G-XXXXXXX
