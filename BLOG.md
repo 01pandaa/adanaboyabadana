@@ -33,7 +33,7 @@ Sıradaki işaretlenmemiş konu yazılır. Mevsime daha uygun bir konu varsa ön
 
 - [x] Rutubetli duvar nasıl boyanır? (2026-12-26)
 - [x] 2+1 daireye kaç kova boya gider? (2026-12-30)
-- [ ] Eşyalı evde boya badana nasıl yapılır? Hazırlık listesi
+- [x] Eşyalı evde boya badana nasıl yapılır? Hazırlık listesi (2026-12-31)
 - [ ] Saten alçı mı macun mu? Hangi duvara hangisi gerekir
 - [ ] Boya kaç saatte kurur? Kışın ve yazın kuruma süreleri
 - [ ] Kiracı çıkarken evi boyatmak zorunda mı? Pratik rehber
