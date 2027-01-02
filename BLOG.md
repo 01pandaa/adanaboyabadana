@@ -35,7 +35,7 @@ Sıradaki işaretlenmemiş konu yazılır. Mevsime daha uygun bir konu varsa ön
 - [x] 2+1 daireye kaç kova boya gider? (2026-12-30)
 - [x] Eşyalı evde boya badana nasıl yapılır? Hazırlık listesi (2026-12-31)
 - [x] Saten alçı mı macun mu? Hangi duvara hangisi gerekir (2027-01-01)
-- [ ] Boya kaç saatte kurur? Kışın ve yazın kuruma süreleri
+- [x] Boya kaç saatte kurur? Kışın ve yazın kuruma süreleri (2027-01-02)
 - [ ] Kiracı çıkarken evi boyatmak zorunda mı? Pratik rehber
 - [ ] Duvardaki çatlaklar: hangisi zararsız, hangisi için mühendis gerekir
 - [ ] Silikonlu, plastik ve tam silinebilir boya arasındaki farklar
