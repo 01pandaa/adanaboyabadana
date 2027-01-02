@@ -7,7 +7,7 @@ Bu dosya, siteye her gün eklenen blog yazıları için tek kaynaktır. Yeni yaz
 1. `src/posts/` içine `YYYY-AA-GG-slug.mjs` adında yeni bir dosya açın. En son eklenen yazıyı örnek alın; alanların tamamı zorunludur (`slug, date, dateText, read, title, desc, h1, lead, summary, photo, eyebrow, job, faqTitle, waText, jump, photos, content, faq`).
 2. `node build.mjs` çalıştırın. Üretici hata ya da `!` uyarısı verirse düzeltin (başlık en çok 65, açıklama en çok 165 karakter; tek `<h1>`; kırık iç link yok).
 3. Aşağıdaki konu sırasında ilgili satırı `- [x]` yapıp yanına tarihi yazın.
-4. Yalnızca şu dosyalar değişmiş olmalı: yeni yazı dosyası, `BLOG.md`, üretilen `.html` dosyaları ve `sitemap.xml`. Sonra commit ve push.
+4. Yalnızca şu dosyalar değişmiş olmalı: yeni yazı dosyası, o gün büyütülen sayfanın kaynak dosyası (ve `src/site.mjs` içindeki `pageUpdated`), `BLOG.md`, üretilen `.html` dosyaları ve `sitemap.xml`. Sonra commit ve push.
 
 Alan notları:
 - `photo` (kapak) yalnızca `assets/img/og/` içinde `.jpg` karşılığı olan fotoğraflardan seçilir. `photos` içindeki bölüm fotoğrafları `src/photos.mjs` → `PHOTOS` listesindeki herhangi bir ad olabilir; anahtar, `<h2>` başlığının metniyle birebir aynı olmalıdır. Bir önceki yazıyla aynı kapak kullanılmaz.
@@ -26,6 +26,43 @@ Alan notları:
 - **Dil:** Sade, doğal Türkçe; “siz” hitabı. “Günümüzde”, “Sonuç olarak”, “Bu yazımızda” gibi kalıplar ve anahtar kelime doldurma yok.
 - **İç bağlantı:** En az üç iç bağlantı: ilgili hizmet sayfası, `/fiyatlar` ve bir ilçe sayfası ya da önceki bir blog yazısı. Yazı `ctaButtons(...)` ile biter.
 - **Fiyat dili:** Rakamlar her zaman “tahmini aralık”tır; kesin fiyat keşif sonrası yazılı verilir. “Kesin fiyat”, “en ucuz”, “garantili” ifadeleri kullanılmaz.
+
+## Sayfa büyütme
+
+Blog yazısına ek olarak her gün sitenin bir sayfası büyütülür. Amaç sayfa sayısını şişirmek değil, arayan kişiye daha eksiksiz cevap vermektir.
+
+**Pazartesi: yeni hizmet sayfası.** Aşağıdaki listeden sıradaki sayfa `src/hizmet/<slug>.mjs` olarak yazılır (örnek: `dis-cephe-boyama.mjs`). SSS dahil 600–1.000 kelime, 6–8 `<h2>`, bir tablo ya da adım listesi, 4–5 soruluk SSS, en az dört iç bağlantı. Ayrıca konusuyla ilgili mevcut bir sayfanın metninden yeni sayfaya bağlantı verilir. Alt bilgi, "İlgili Sayfalar" ve site haritası kendiliğinden güncellenir.
+
+**Diğer günler: mevcut bir sayfayı genişletme.** Aşağıdaki dönüşüm listesinde sıradaki sayfaya, orada henüz yanıtlanmamış gerçek bir soruyu yanıtlayan 120–250 kelimelik yeni bir `<h2>` bölümü ya da iki yeni SSS sorusu eklenir; uygunsa yeni blog yazısına bağlantı verilir.
+- Ana, hizmet ve fiyat sayfaları `src/pages-main.mjs`, ilçe sayfaları `src/pages-districts.mjs`, ayrıntılı hizmet sayfaları `src/hizmet/` içindedir.
+- Değişen sayfanın tarihi güncellenir: `src/site.mjs` → `pageUpdated` (ayrıntılı hizmet sayfalarında dosyadaki `updated`).
+- Sayfadaki mevcut metin, başlık (`title`), `h1`, fiyat ve telefon değiştirilmez; yalnızca ekleme yapılır. Bir sayfa 1.800 kelimeyi geçtiyse atlanır.
+
+**Yapılmayacaklar:** Yalnızca mahalle ya da ilçe adı değiştirilerek çoğaltılan sayfalar, anahtar kelime doldurma, mevcut bir sayfayla aynı aramayı hedefleyen ikinci sayfa, gizli metin, uydurma yorum. Google bunları spam sayar ve bütün siteyi geriye düşürebilir.
+
+Yeni hizmet sayfası sırası:
+- [x] dis-cephe-boyama (2027-01-02)
+- [x] ofis-dukkan-boyama (2027-01-02)
+- [ ] tavan-boyama — sararma, su lekesi, kireç badanalı tavan
+- [ ] kapi-pervaz-boyama — ahşap ve panel kapı, su bazlı ve solvent bazlı seçim
+- [ ] kartonpiyer — yeni montaj, ek yeri onarımı, model seçimi
+- [ ] villa-dubleks-boyama — merdiven boşluğu, yüksek duvar, kat kat planlama
+- [ ] apartman-merdiven-boyama — ortak alan, yönetim kararı, geçişi kapatmadan çalışma
+- [ ] duvar-kagidi-sokumu — söküm, tutkal temizliği, boyaya hazırlık
+- [ ] alcipan-bolme-tavan — bölme duvar, asma tavan, derz
+- [ ] rutubet-izolasyon-boyasi — nem kaynağına göre uygulama seçenekleri
+
+Genişletme dönüşümü (her gün sıradaki; liste bitince başa dönülür, satırın sonundaki tarih güncellenir):
+- /adana/seyhan-boya-badana — (henüz yok)
+- /adana/cukurova-boya-badana — (henüz yok)
+- /adana/yuregir-boya-badana — (henüz yok)
+- /adana/saricam-boya-badana — (henüz yok)
+- /hizmetler/alci-siva — (henüz yok)
+- /hizmetler/tadilat — (henüz yok)
+- /fiyatlar — (henüz yok)
+- /sss — (henüz yok)
+- / (ana sayfa) — (henüz yok)
+- /hizmetler/boya-badana — (henüz yok)
 
 ## Konu sırası
 
@@ -56,7 +93,6 @@ Sıradaki işaretlenmemiş konu yazılır. Mevsime daha uygun bir konu varsa ön
 - [ ] Radyatör (petek) nasıl boyanır?
 - [ ] Balkon tavanı ve duvarı için boya seçimi
 - [ ] Zemin katta yükselen nem: boyadan önce yapılması gerekenler
-- [ ] Ofis ve dükkân boyası: mesai dışı çalışma nasıl planlanır
 - [ ] Müstakil evde dış cephe çatlağı nasıl kapatılır?
 - [ ] Boya rengi kartelada başka, duvarda başka: deneme boyası nasıl yapılır
 - [ ] Duvar kâğıdı sökülen duvar nasıl boyanır?

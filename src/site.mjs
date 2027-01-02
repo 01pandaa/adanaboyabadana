@@ -1,8 +1,8 @@
 // Site genel ayarları — telefon, fiyat, ilçe gibi her şey buradan değişir.
 // Değişiklikten sonra:  node build.mjs
 export const SITE = {
-  url: 'https://www.boyabadana.com',
-  liveUrl: 'https://www.adanaboyabadana.com', // yayındaki adres; paylaşım görselleri buradan yüklenir
+  url: 'https://www.adanaboyabadana.com',     // asıl adres: canonical, sitemap, şema (CNAME ile aynı olmalı)
+  liveUrl: 'https://www.adanaboyabadana.com', // blog sayfalarının kullandığı adres; url ile aynı tutun
   name: 'Adana Boya Badana',
   owner: 'Mikail Ağaç',
   org: 'Web Portal Faaliyetleri',
@@ -14,7 +14,11 @@ export const SITE = {
   geo: { lat: 36.9914, lng: 35.3308 }, // Adana merkez
   priceRange: '₺₺',
   priceUpdated: 'Aralık 2026',
-  contentUpdated: '2026-12-26', // blog dışındaki sayfaların içeriği en son ne zaman değişti (sitemap lastmod)
+  contentUpdated: '2027-01-02', // pageUpdated içinde olmayan sayfalar için sitemap lastmod
+  // Tek tek güncellenen ana, hizmet, fiyat, ilçe ve SSS sayfalarının son içerik tarihi
+  pageUpdated: {
+    '/hizmetler/boya-badana': '2027-01-02',
+  },
   // Doldurulursa <head> içine eklenir:
   gscVerification: '', // Search Console "HTML etiketi" doğrulama kodu (content değeri)
   ga4: '',             // GA4 ölçüm kimliği, örn. G-XXXXXXX

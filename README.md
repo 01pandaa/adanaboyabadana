@@ -1,4 +1,4 @@
-# boyabadana.com — Adana Boya Badana
+# adanaboyabadana.com — Adana Boya Badana
 
 Adana merkez (Seyhan, Çukurova, Yüreğir, Sarıçam) için boya, badana, alçı, sıva ve tadilat yerel SEO sitesi.
 Bağımlılıksız statik site: HTML dosyaları depoda hazır durur, yayın için derleme adımı gerekmez.
@@ -51,7 +51,8 @@ npm run dev           # üretir ve http://localhost:4173 adresinde önizler
 - **Fiyatlar:** `src/site.mjs` → `FLAT_TYPES`, `UNIT_PRICES`, `CALC`, `priceUpdated`
 - **Telefon / WhatsApp:** `src/site.mjs` → `SITE`
 - **İşçilik fotoğrafları ve sayfa tasarımları:** `src/photos.mjs` ve `assets/img/foto/` (görseller temsilidir; aynı adla gerçek fotoğraf konabilir)
-- **Yeni blog yazısı:** `src/pages-blog.mjs` → `POSTS` listesine kayıt
+- **Yeni blog yazısı:** `src/posts/` içine dosya (kurallar: BLOG.md)
+- **Yeni ayrıntılı hizmet sayfası:** `src/hizmet/` içine dosya (kurallar: BLOG.md → Sayfa büyütme)
 - **Yeni ilçe:** `src/site.mjs` → `DISTRICTS` listesine satır + `src/pages-districts.mjs` → `CONTENT` içine içerik, `DESIGN` içine tasarım
 - **Search Console / GA4:** `src/site.mjs` → `gscVerification`, `ga4`
 - **Gerçek iş fotoğrafları:** `assets/img/vaka-1-once.svg` vb. yerine kendi fotoğraflarınızı koyup `src/pages-main.mjs` içindeki `CASES` metinlerini ve görsel yollarını güncelleyin
@@ -62,6 +63,6 @@ npm run dev           # üretir ve http://localhost:4173 adresinde önizler
 
 Uzantısız adresler (`/fiyatlar`) üç platformda da ek ayar gerektirmeden çalışır.
 
-- **GitHub Pages:** Settings → Pages → Branch: `main` / root. Custom domain: `www.boyabadana.com` (CNAME dosyası hazır).
+- **GitHub Pages:** Settings → Pages → Branch: `main` / root. Custom domain: `www.adanaboyabadana.com` (CNAME dosyası hazır).
 - **Vercel:** Framework: Other, build komutu yok, çıktı dizini: kök. `vercel.json` hazır.
 - **Cloudflare Pages:** Build komutu yok, çıktı dizini: `/`. `_headers` ve `_redirects` hazır.

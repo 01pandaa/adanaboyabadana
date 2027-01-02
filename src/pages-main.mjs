@@ -233,7 +233,7 @@ ${photoSections(`
     <p>Nemin kaynağı çatı, dış cephe çatlağı ya da tesisat kaçağıysa bunu size bildiririz. Kaynak çözülmeden yapılan boya geçici bir makyajdır; paranızın boşa gitmesini istemeyiz. Kaynağı evde nasıl anlayacağınızı <a href="/blog/rutubetli-duvar-nasil-boyanir">rutubetli duvar boyama rehberimizde</a> anlattık.</p>
 
     <h2>Dış Cephe Boyası</h2>
-    <p>Dış cephede güneş, yağmur ve sıcaklık farkı boyayı iç mekâna göre çok daha hızlı yıpratır. Çatlaklar onarılır, tozuyan yüzeye dış cephe astarı atılır, üzerine iki kat silikonlu ya da akrilik dış cephe boyası uygulanır. Yaz aylarında cephe öğle güneşinde boyanmaz; boya çok hızlı kuruyup tutunamaz. Bu yüzden sabah erken ve ikindi saatlerinde çalışırız.</p>
+    <p>Dış cephede güneş, yağmur ve sıcaklık farkı boyayı iç mekâna göre çok daha hızlı yıpratır. Çatlaklar onarılır, tozuyan yüzeye dış cephe astarı atılır, üzerine iki kat silikonlu ya da akrilik dış cephe boyası uygulanır. Yaz aylarında cephe öğle güneşinde boyanmaz; boya çok hızlı kuruyup tutunamaz. Bu yüzden sabah erken ve ikindi saatlerinde çalışırız. Uygulama sırası, iskele ve apartman kararı için <a href="/hizmetler/dis-cephe-boyama">dış cephe boyama</a> sayfamıza, işyerleri için <a href="/hizmetler/ofis-dukkan-boyama">ofis ve dükkân boyama</a> sayfamıza bakabilirsiniz.</p>
 
     <h2>Fiyat Nasıl Hesaplanır?</h2>
     <p>Boya fiyatı zemin metrekaresine değil, boyanacak duvar ve tavan yüzeyine göre hesaplanır. Kabaca, bir dairenin duvar yüzeyi zemin alanının 2,5–3 katıdır. Daire tipine göre tahmini aralıklar:</p>

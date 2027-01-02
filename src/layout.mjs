@@ -14,6 +14,8 @@ const ICON = {
 
 // build.mjs en yeni blog yazılarını buraya yazar; "İlgili Sayfalar" bloğunda gösterilir.
 export const blogState = { latest: [] };
+// build.mjs ayrıntılı hizmet sayfalarını (src/hizmet/) buraya yazar; alt bilgi ve "İlgili Sayfalar" kullanır.
+export const hizmetState = { list: [] };
 
 /* ---------- Schema ---------- */
 export function businessSchema() {
@@ -129,6 +131,7 @@ export const relatedLinks = (currentPath) => `
     <div class="link-grid">
       <div><h3>Hizmetler</h3><ul>
         ${SERVICES.filter((s) => s.path !== currentPath).map((s) => `<li><a href="${s.path}">Adana ${esc(s.name)}</a></li>`).join('')}
+        ${hizmetState.list.filter((h) => h.path !== currentPath).map((h) => `<li><a href="${h.path}">Adana ${esc(h.name)}</a></li>`).join('')}
         <li><a href="/fiyatlar">Boya badana fiyatları ve hesaplayıcı</a></li>
       </ul></div>
       <div><h3>Hizmet Bölgeleri</h3><ul>
@@ -233,6 +236,7 @@ ${body}
     </div>
     <nav aria-label="Hizmetler"><h2>Hizmetler</h2><ul>
       ${SERVICES.map((s) => `<li><a href="${s.path}">${esc(s.name)}</a></li>`).join('')}
+      ${hizmetState.list.map((h) => `<li><a href="${h.path}">${esc(h.name)}</a></li>`).join('')}
       <li><a href="/fiyatlar">Fiyatlar</a></li><li><a href="/blog">Blog</a></li><li><a href="/sss">Sık Sorulan Sorular</a></li>
     </ul></nav>
     <nav aria-label="Hizmet bölgeleri"><h2>Hizmet Bölgeleri</h2><ul>

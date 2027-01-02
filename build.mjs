@@ -5,10 +5,11 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, DISTRICTS } from './src/site.mjs';
-import { layout, abs, blogState } from './src/layout.mjs';
+import { layout, abs, blogState, hizmetState } from './src/layout.mjs';
 import { homePage, boyaBadanaPage, alciSivaPage, tadilatPage, fiyatlarPage, sssPage, notFoundPage } from './src/pages-main.mjs';
 import { districtPage } from './src/pages-districts.mjs';
 import { existsSync } from 'node:fs';
+import { HIZMETLER, hizmetPage, hizmetPath } from './src/pages-hizmet.mjs';
 import { blogPage, postPage, postPath, POSTS } from './src/pages-blog.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -30,11 +31,15 @@ for (const p of POSTS) {
 }
 blogState.latest = POSTS.slice(0, 3).map((p) => ({ path: postPath(p), title: p.h1 }));
 
+for (const h of HIZMETLER) if (!existsSync(join(ROOT, `assets/img/og/${h.photo}.jpg`))) throw new Error(`Hizmet: kapak fotoğrafının og görseli yok → ${h.photo}`);
+hizmetState.list = HIZMETLER.map((h) => ({ path: hizmetPath(h), name: h.name }));
+
 const pages = [
   { ...homePage(), priority: '1.0', changefreq: 'weekly' },
   { ...boyaBadanaPage(), priority: '0.9', changefreq: 'monthly' },
   { ...alciSivaPage(), priority: '0.9', changefreq: 'monthly' },
   { ...tadilatPage(), priority: '0.8', changefreq: 'monthly' },
+  ...HIZMETLER.map((h) => ({ ...hizmetPage(h), priority: '0.8', changefreq: 'monthly' })),
   { ...fiyatlarPage(), priority: '0.9', changefreq: 'weekly' },
   ...DISTRICTS.map((d) => ({ ...districtPage(d), priority: '0.8', changefreq: 'monthly' })),
   { ...sssPage(), priority: '0.6', changefreq: 'monthly' },
@@ -68,7 +73,7 @@ for (const p of pages) {
 // sitemap.xml + robots.txt
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.filter((p) => !p.noindex).map((p) => `  <url><loc>${p.live ? SITE.liveUrl + p.path : abs(p.path)}</loc><lastmod>${p.lastmod || SITE.contentUpdated}</lastmod><changefreq>${p.changefreq}</changefreq><priority>${p.priority}</priority></url>`).join('\n')}
+${pages.filter((p) => !p.noindex).map((p) => `  <url><loc>${p.live ? SITE.liveUrl + p.path : abs(p.path)}</loc><lastmod>${p.lastmod || SITE.pageUpdated[p.path] || SITE.contentUpdated}</lastmod><changefreq>${p.changefreq}</changefreq><priority>${p.priority}</priority></url>`).join('\n')}
 </urlset>
 `);
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
